@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JARVIS <span id="status-indicator" class="status">CHECKING...</span></h1>
+        </div>
+        
+        <div class="main-display" id="logArea">
+            <div class="log-entry system">System initialized. Waiting for input...</div>
+        </div>
+
+        <div id="predictionArea" class="prediction-box hidden">
+            <span class="predict-label">PREDICTION:</span>
+            <span id="predictionText"></span>
+            <button onclick="acceptPrediction()">Execute</button>
+            <button onclick="dismissPrediction()">Dismiss</button>
+        </div>
+
+        <div class="input-area">
+            <div class="mode-switch">
+                <button id="voiceBtn" onclick="toggleVoice()">🎤 Voice</button>
+                <button id="typeBtn" class="active" onclick="toggleType()">⌨️ Type</button>
+            </div>
+            
+            <div class="input-box">
+                <input type="text" id="cmdInput" placeholder="Enter command..." onkeypress="handleKey(event)">
+                <button onclick="sendCommand()">SEND</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

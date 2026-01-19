@@ -1,0 +1,3 @@
+OLLAMA_MODEL = "phi:latest"
+TELEGRAM_TOKEN = "PUT_YOUR_TOKEN_HERE"
+MEMORY_FILE = "memory.json"
