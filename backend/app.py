@@ -10,10 +10,16 @@ app = FastAPI(title="Jarvis OS")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    # The app serves its own frontend, so only the origins it is reached on
+    # are allowed. Wildcard origins with credentials are rejected by browsers
+    # and let any page drive this API.
+    allow_origins=[
+        "http://127.0.0.1:8000",
+        "http://localhost:8000",
+    ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(api.router, prefix="/api")

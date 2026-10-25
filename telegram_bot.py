@@ -3,7 +3,11 @@ from ai_core import think
 from system_control import shutdown, restart, sleep
 from permissions import confirm
 
-BOT_TOKEN = "YOUR_TOKEN"
+import os
+
+BOT_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+if not BOT_TOKEN:
+    raise SystemExit("TELEGRAM_TOKEN is not set. Export it before starting the bot.")
 bot = telebot.TeleBot(BOT_TOKEN)
 
 @bot.message_handler(func=lambda m: True)

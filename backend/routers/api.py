@@ -59,6 +59,16 @@ async def process_command(req: CommandRequest):
 @router.post("/execute_plan")
 async def execute_approved_plan(req: ExecutePlanRequest):
     plan_data = req.plan
+
+    # The client must not be able to sidestep the approval gate that /command
+    # enforces. A plan that still needs permission is rejected here.
+    if plan_data.get("needs_permission"):
+        return {
+            "status": "pending_approval",
+            "plan": plan_data,
+            "message": "This action requires approval.",
+        }
+
     results = []
     for action in plan_data.get("actions", []):
         execute(action)
